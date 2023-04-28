@@ -12,9 +12,9 @@
             "type": "platformio-debug",
             "request": "launch",
             "name": "PIO Debug",
-            "executable": "/home/hoffmann/Documents/PlatformIO/Projects/Crawler_LAB-Template_v4/.pio/build/nodemcu-32s/firmware.elf",
+            "executable": "C:/Users/49176/EmbededSystems/crawler-lab-erde/.pio/build/nodemcu-32s/firmware.elf",
             "projectEnvName": "nodemcu-32s",
-            "toolchainBinDir": "/home/hoffmann/.platformio/packages/toolchain-xtensa-esp32@8.4.0+2021r2-patch5/bin",
+            "toolchainBinDir": "C:/Users/49176/.platformio/packages/toolchain-xtensa-esp32/bin",
             "internalConsoleOptions": "openOnSessionStart",
             "preLaunchTask": {
                 "type": "PlatformIO",
@@ -25,18 +25,18 @@
             "type": "platformio-debug",
             "request": "launch",
             "name": "PIO Debug (skip Pre-Debug)",
-            "executable": "/home/hoffmann/Documents/PlatformIO/Projects/Crawler_LAB-Template_v4/.pio/build/nodemcu-32s/firmware.elf",
+            "executable": "C:/Users/49176/EmbededSystems/crawler-lab-erde/.pio/build/nodemcu-32s/firmware.elf",
             "projectEnvName": "nodemcu-32s",
-            "toolchainBinDir": "/home/hoffmann/.platformio/packages/toolchain-xtensa-esp32@8.4.0+2021r2-patch5/bin",
+            "toolchainBinDir": "C:/Users/49176/.platformio/packages/toolchain-xtensa-esp32/bin",
             "internalConsoleOptions": "openOnSessionStart"
         },
         {
             "type": "platformio-debug",
             "request": "launch",
             "name": "PIO Debug (without uploading)",
-            "executable": "/home/hoffmann/Documents/PlatformIO/Projects/Crawler_LAB-Template_v4/.pio/build/nodemcu-32s/firmware.elf",
+            "executable": "C:/Users/49176/EmbededSystems/crawler-lab-erde/.pio/build/nodemcu-32s/firmware.elf",
             "projectEnvName": "nodemcu-32s",
-            "toolchainBinDir": "/home/hoffmann/.platformio/packages/toolchain-xtensa-esp32@8.4.0+2021r2-patch5/bin",
+            "toolchainBinDir": "C:/Users/49176/.platformio/packages/toolchain-xtensa-esp32/bin",
             "internalConsoleOptions": "openOnSessionStart",
             "loadMode": "manual"
         }
