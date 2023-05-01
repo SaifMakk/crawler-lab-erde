@@ -17,7 +17,7 @@
 uint16_t amplitudes[3];
 int16_t distances[3];
 OPT3101 sensor;
-bool c; 
+
 
 void Forward(int Speed){
   analogWrite(IN1A,Speed);
@@ -97,7 +97,7 @@ void loop() {
   readSensor(distances );
 
   // Check if obstacle is detected within a certain distance
-  if (  distances[1] < 60  ) {
+  if (  distances[1] < 60 || distances[0] < 40 || distances[2] < 40  ) {
     // Reverse and turn
     Reverse(255);
     while ((distances[1] < 80))
@@ -125,6 +125,7 @@ void loop() {
     // Forward
     Forward(255);
   }
+  
 }
 
 
