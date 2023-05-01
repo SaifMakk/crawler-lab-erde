@@ -13,10 +13,16 @@
 #define Mode 23
 #define SCL  26
 #define SDA  27 
+#define ledPin 2
 
 uint16_t amplitudes[3];
 int16_t distances[3];
 OPT3101 sensor;
+
+hw_timer_t *timer = NULL;
+portMUX_TYPE timerMux = portMUX_INITIALIZER_UNLOCKED;
+
+volatile bool ledState = LOW;
 
 
 void Forward(int Speed){
@@ -58,15 +64,58 @@ void readSensor(int16_t* distances) {
   if (sensor.isSampleDone()) {
     sensor.readOutputRegs();
     distances[sensor.channelUsed] = sensor.distanceMillimeters;
-   // amplitudes[sensor.channelUsed] = sensor.amplitude;
+    //amplitudes[sensor.channelUsed] = sensor.amplitude;
     // Switch to the next channel and start a new sample
+    
     sensor.nextChannel();
     sensor.startSample();
   }
 }
+void TaskA(){
+ // Read sensor data
+  readSensor(distances );
+
+  // Check if obstacle is detected within a certain distance
+  if (  distances[1] < 60   ) {
+    // Reverse and turn
+   ShortBrake(255);
+    Reverse(255);
+    while ((distances[1] < 80)|| distances[0] < 40 || distances[2] < 40)
+    {
+     readSensor(distances );
+    }
+    
+    if (distances[0] >= distances[2]) {
+      TurnLeft(255);
+      int16_t speicher =distances[0];
+      while ((distances[1] < speicher))
+    {
+     readSensor(distances );
+    }
+    } else {
+      TurnRight(255);
+      int16_t speicher =distances[2];
+       while ((distances[1] < speicher))
+    {
+     readSensor(distances );
+    }
+    }
+    
+  } else {
+    // Forward
+    Forward(255);
+  }
+  }
+  void IRAM_ATTR onTimer() {
+  portENTER_CRITICAL_ISR(&timerMux);
+  ledState = !ledState;
+  digitalWrite(ledPin, ledState);
+  portEXIT_CRITICAL_ISR(&timerMux);
+}
 
 void setup() {
   pinMode(STBY,OUTPUT);
+ pinMode(ledPin,OUTPUT);
   pinMode(IN1A,OUTPUT);
   pinMode(IN2A,OUTPUT);
   pinMode(IN1B,OUTPUT);
@@ -90,41 +139,21 @@ void setup() {
   sensor.setBrightness(OPT3101Brightness::Adaptive);
 
   sensor.startSample();
+
+  timer = timerBegin(0, 80, true); // timer 0, prescaler 80, count up
+  timerAttachInterrupt(timer, &onTimer, true); // attach the onTimer function to the interrupt
+  timerAlarmWrite(timer, 500000, true); // set the alarm for 500ms
+  timerAlarmEnable(timer); // enable the timer alarm
 }
 
-void loop() {
-  // Read sensor data
-  readSensor(distances );
 
-  // Check if obstacle is detected within a certain distance
-  if (  distances[1] < 60 || distances[0] < 40 || distances[2] < 40  ) {
-    // Reverse and turn
-    Reverse(255);
-    while ((distances[1] < 80))
-    {
-     readSensor(distances );
-    }
-    
-    if (distances[0] > distances[2]) {
-      TurnLeft(255);
-      int16_t speicher =distances[0];
-      while ((distances[1] < speicher))
-    {
-     readSensor(distances );
-    }
-    } else {
-      TurnRight(255);
-      int16_t speicher =distances[2];
-       while ((distances[1] < speicher))
-    {
-     readSensor(distances );
-    }
-    }
-    
-  } else {
-    // Forward
-    Forward(255);
-  }
+
+
+
+void loop() {
+ 
+  
+ TaskA();
   
 }
 
