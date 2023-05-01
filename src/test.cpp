@@ -76,11 +76,11 @@ void TaskA(){
   readSensor(distances );
 
   // Check if obstacle is detected within a certain distance
-  if (  distances[1] < 60   ) {
+  if (  distances[1] < 60 || distances[0] < 40 || distances[2] < 40  ) {
     // Reverse and turn
-   ShortBrake(255);
+    ShortBrake(255);
     Reverse(255);
-    while ((distances[1] < 80)|| distances[0] < 40 || distances[2] < 40)
+    while ((distances[1] < 80))
     {
      readSensor(distances );
     }
