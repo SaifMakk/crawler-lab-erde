@@ -21,9 +21,9 @@ OPT3101 sensor;
 
 hw_timer_t *timer = NULL;
 portMUX_TYPE timerMux = portMUX_INITIALIZER_UNLOCKED;
-
+volatile bool up = 1;
 volatile bool ledState = LOW;
-
+ volatile int speedi =5;
 
 void Forward(int Speed){
   analogWrite(IN1A,Speed);
@@ -71,15 +71,17 @@ void readSensor(int16_t* distances) {
     sensor.startSample();
   }
 }
-void TaskA(){
+void TaskA( int speed){
  // Read sensor data
   readSensor(distances );
 
   // Check if obstacle is detected within a certain distance
-  if (  distances[1] < 60 || distances[0] < 40 || distances[2] < 40  ) {
+  if (  distances[1] < 60 || distances[0] < 30 || distances[2] < 30   ) {
     // Reverse and turn
-    ShortBrake(255);
-    Reverse(255);
+   // ShortBrake(255);
+    speedi=10;
+    Reverse(speed);
+   
     while ((distances[1] < 80))
     {
      readSensor(distances );
@@ -92,6 +94,7 @@ void TaskA(){
     {
      readSensor(distances );
     }
+    speedi =10;
     } else {
       TurnRight(255);
       int16_t speicher =distances[2];
@@ -99,18 +102,26 @@ void TaskA(){
     {
      readSensor(distances );
     }
+    speedi =10;
     }
     
   } else {
     // Forward
-    Forward(255);
+    Forward(speed);
   }
   }
   void IRAM_ATTR onTimer() {
   portENTER_CRITICAL_ISR(&timerMux);
   ledState = !ledState;
   digitalWrite(ledPin, ledState);
+  
+
+
+  
+  speedi=speedi+10;
+  
   portEXIT_CRITICAL_ISR(&timerMux);
+
 }
 
 void setup() {
@@ -152,12 +163,9 @@ void setup() {
 
 void loop() {
  
-  
- TaskA();
+ TaskA(speedi);
   
 }
-
-
 
 
 
