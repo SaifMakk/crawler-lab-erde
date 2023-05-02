@@ -118,7 +118,7 @@ void TaskA( int speed){
 
 
   
-  speedi=speedi+10;
+  speedi=speedi+25;
   
   portEXIT_CRITICAL_ISR(&timerMux);
 
